@@ -26,10 +26,6 @@ Desarrollar un espacio seguro para interacción y mentoría.
 
 [[Requisitos Funcionales y No Funcionales]] – Lista detallada de FRs y NFRs.
 
-[[Contribución]] – Guía para colaboradores.
-
-[[FAQs y Troubleshooting]] – Preguntas frecuentes y resolución de problemas.
-
 📅 Estado Actual
 
 ✅ Definición de requisitos completada (FR y NFR).
