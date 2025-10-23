@@ -47,7 +47,8 @@ El modelo define las entidades del sistema (usuarios, diario, chat, comunidad, m
 
 ## 2. Corporate Image
 
-**Logo:**  
+**Logo:** 
+
 Mandala geométrico con tonos azules, turquesa y ámbar que representa conciencia, equilibrio y serenidad.  
 
 **Slogan:**  
@@ -63,8 +64,7 @@ Mandala geométrico con tonos azules, turquesa y ámbar que representa concienci
 | Fondo claro / texto | Blanco | `#FFFFFF` |
 
 📸 **Logo e interfaz del producto**  
-![Logo Inner Light AI](logo_innerlight.png)  
-![UI Screenshot](interfaz_innerlight.png)
+<img width="684" height="684" alt="image" src="https://github.com/user-attachments/assets/d53c7fbe-d290-4fca-ab3b-6bcd5963904d" />
 
 ---
 
