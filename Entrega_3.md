@@ -1,7 +1,3 @@
-<p data-start="0" data-end="327">Perfecto, Adyuer 🙌<br data-start="19" data-end="22">
-Aquí tienes el <strong data-start="37" data-end="65">formato completo y final</strong> del documento <strong data-start="80" data-end="99">Entrega3-MVP.md</strong>, con todos los apartados de la plantilla (1 a 6), tus diagramas integrados y los espacios para insertar tus imágenes o diagramas generados.<br data-start="239" data-end="242">
-Todo está en <strong data-start="255" data-end="324">Markdown listo para copiar y pegar directamente en tu GitHub Wiki</strong>.</p>
-<hr data-start="329" data-end="332">
 <h1 data-start="334" data-end="373">🧠 Inner Light AI – MVP Deliverable 3</h1>
 <hr data-start="375" data-end="378">
 <h2 data-start="380" data-end="405">1. Architecture &amp; Data</h2>
