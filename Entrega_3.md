@@ -75,16 +75,6 @@ Mandala geométrico con tonos azules, turquesa y ámbar que representa concienci
 **Desarrollador:**  
 👤 *Proyecto individual – Adyuer de Jesús Ojeda Badel*  
 
-**Ejecución:**
-```bash
-git clone https://github.com/AdyuerHack/Inner-Light-AI.git
-cd Inner-Light-AI
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python manage.py runserver
-
-
 **Project Management**
 
 What did you do last week?
@@ -102,4 +92,16 @@ Categoría   Reflexión
 🚀 Comenzar  Mejorar la disciplina y la gestión del tiempo.
 ⛔ Dejar de hacer  Dejar de procrastinar.
 Procrastinación crónica.
+
+**Ejecución:**
+```bash
+git clone https://github.com/AdyuerHack/Inner-Light-AI.git
+cd Inner-Light-AI
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python manage.py runserver
+
+
+
 
