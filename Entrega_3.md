@@ -12,7 +12,8 @@ El diagrama muestra la arquitectura de despliegue del sistema.
 Representa la interacción del usuario con el servidor Django, la base de datos y la API de OpenAI para procesar emociones y generar respuestas personalizadas.
 
 📸 **Deployment Diagram**  
-![Deployment Diagram](innerlight_deployment.png)
+<img width="3720" height="2752" alt="image" src="https://github.com/user-attachments/assets/bb2271f1-ee72-4b80-9e4c-241f28b7692b" />
+
 
 ---
 
