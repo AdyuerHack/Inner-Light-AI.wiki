@@ -13,7 +13,8 @@ Representa la interacción del usuario con el servidor Django, la base de datos 
 
 📸 **Deployment Diagram**  
 
-<img width="1640" height="1228" alt="image" src="https://github.com/user-attachments/assets/d28f5474-456e-48d6-9460-980746a8a64f" />
+<img width="1228" height="920" alt="image" src="https://github.com/user-attachments/assets/9a80a420-bac7-455a-8690-51a444afa38f" />
+
 
 
 ### 1.2 Component Diagram
