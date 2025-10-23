@@ -39,7 +39,7 @@ Cada componente representa una funcionalidad del MVP: diario, chat, comunidad, m
 El modelo define las entidades del sistema (usuarios, diario, chat, comunidad, meditaciones, recordatorios, análisis emocional y logs del sistema) y sus relaciones.
 
 📸 **Data Model (RDS)**  
-<img width="1800" height="1560" alt="image" src="https://github.com/user-attachments/assets/4e2511db-bf14-4d46-8132-d048ee68110b" />
+<img width="1292" height="1120" alt="image" src="https://github.com/user-attachments/assets/8182fb12-560f-4c7d-b4c7-a190b8ad5a5d" />
 
 
 
