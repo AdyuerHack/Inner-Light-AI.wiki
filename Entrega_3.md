@@ -25,7 +25,7 @@ El sistema está compuesto por módulos Django que se comunican con el servicio 
 Cada componente representa una funcionalidad del MVP: diario, chat, comunidad, meditaciones y recordatorios.
 
 📸 **Component Diagram**  
-<img width="5040" height="1680" alt="image" src="https://github.com/user-attachments/assets/c8fdca67-c200-4eba-a38b-e0921b7b6d4f" />
+<img width="2032" height="1760" alt="image" src="https://github.com/user-attachments/assets/b67cf22d-a6f1-44c5-a77f-86c882bc1826" />
 
 
 
@@ -38,7 +38,8 @@ Cada componente representa una funcionalidad del MVP: diario, chat, comunidad, m
 El modelo define las entidades del sistema (usuarios, diario, chat, comunidad, meditaciones, recordatorios, análisis emocional y logs del sistema) y sus relaciones.
 
 📸 **Data Model (RDS)**  
-<img width="2032" height="1760" alt="image" src="https://github.com/user-attachments/assets/be4676ed-bcae-4c1a-b7e8-8f217432dc38" />
+<img width="2032" height="1760" alt="image" src="https://github.com/user-attachments/assets/67d25671-db77-4460-8591-9a3a8a7c66f1" />
+
 
 ---
 
