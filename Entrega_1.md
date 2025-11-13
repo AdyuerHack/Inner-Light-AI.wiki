@@ -1,155 +1,190 @@
-# Entregable 1: Definición del Proyecto y Especificación de Requisitos de Software (SRS) — Inner Light AI
+# Deliverable 1: Project definition and Software Requirements Specification (SRS) — Inner Light AI
 
-> Versión: 1.2  · Autor: Adyuer de Jesús Ojeda Badel
+> Versión: 1.2 · Fecha: 2025‑11‑13 · Autor: Adyuer de Jesús Ojeda Badel
 
 ---
 
 ## Tabla de contenidos
-- [1. Introducción](#1-introducción)
-  - [1.1 Propósito y alcance](#11-propósito-y-alcance)
-  - [1.2 Perspectiva del producto](#12-perspectiva-del-producto)
-  - [1.3 Funciones del producto (visión general)](#13-funciones-del-producto-visión-general)
-  - [1.4 Características de usuario](#14-características-de-usuario)
-  - [1.5 Limitaciones](#15-limitaciones)
-- [2. Definiciones y acrónimos](#2-definiciones-y-acrónimos)
-- [3. Referencias](#3-referencias)
-- [4. Requisitos específicos](#4-requisitos-específicos)
-  - [4.1 Requisitos funcionales (FR)](#41-requisitos-funcionales-fr)
-  - [4.2 Requisitos de usabilidad (UR)](#42-requisitos-de-usabilidad-ur)
-  - [4.3 Requisitos lógicos de base de datos (DBR)](#43-requisitos-lógicos-de-base-de-datos-dbr)
-  - [4.4 Restricciones de diseño y del sistema](#44-restricciones-de-diseño-y-del-sistema)
+- [1. Introduction](#1-introduction)
+  - [1.1 Purpose](#11-purpose)
+  - [1.2 Scope](#12-scope)
+  - [1.3 Product overview](#13-product-overview)
+    - [1.3.1 Product perspective](#131-product-perspective)
+    - [1.3.2 Product functions](#132-product-functions)
+    - [1.3.3 User characteristics](#133-user-characteristics)
+    - [1.3.4 Limitations](#134-limitations)
+  - [1.4 Definitions](#14-definitions)
+- [2. References](#2-references)
+- [3. Specific requirements](#3-specific-requirements)
+  - [3.1 External interfaces](#31-external-interfaces)
+  - [3.2 Functions](#32-functions)
+  - [3.3 Usability requirements](#33-usability-requirements)
+  - [3.4 Performance requirements](#34-performance-requirements)
+  - [3.5 Logical database requirements](#35-logical-database-requirements)
+  - [3.6 Design constraints](#36-design-constraints)
 
 ---
 
-## 1. Introducción
+## 1. Introduction
 
-### 1.1 Propósito y alcance
-**Propósito.** Inner Light AI es una aplicación web que funciona como mentor emocional‑espiritual 24/7. Su propósito es **ayudar a las personas a registrar emociones, identificar patrones, recibir prácticas breves y compartir reflexiones de forma anónima** con seguridad básica y control del usuario sobre su información.
+### 1.1 Purpose
+Inner Light AI es una aplicación web que actúa como **mentor emocional y espiritual 24/7**. El propósito del sistema es **ayudar a los usuarios a registrar emociones, identificar patrones, recibir prácticas guiadas y compartir reflexiones de forma anónima**, preservando la **seguridad mínima de datos** y el **control del usuario** sobre su información.
 
-**Alcance.** El sistema incluye: (a) **diario emocional**; (b) **análisis automático** de sentimientos/patrones con IA (DeepSeek); (c) **meditaciones guiadas simples** y **música/sonidos**; (d) **recordatorios**; (e) **comunidad anónima** (texto/imágenes/video con reacciones y comentarios); (f) **chat IA 24/7 (limitado)**; (g) **personalización ligera** de estilo; (h) **mapa de progreso**; (i) **encuestas rápidas** y **estadísticas agregadas**. Funciones avanzadas como reconocimiento de voz 24/7, gamificación compleja y AR/IoT **no** están incluidas en este MVP.
+### 1.2 Scope
+El alcance del MVP incluye: **diario emocional**, **análisis automático de sentimientos/patrones** (DeepSeek), **meditaciones guiadas simples**, **recordatorios**, **comunidad anónima** (posts, reacciones, comentarios), **chat IA 24/7 (limitado)**, **personalización ligera del estilo IA**, **mapa visual del progreso**, **encuestas rápidas**, y **estadísticas agregadas**.  
+Excluye: reconocimiento de voz 24/7, gamificación compleja y AR/IoT. El despliegue objetivo del MVP es **AWS Lightsail (Ubuntu)**.
 
-### 1.2 Perspectiva del producto
-El producto es un sistema web independiente que integra servicios de IA de terceros.
+### 1.3 Product overview
 
-**Interfaces y operación (ISO 29148, 1.1 a–h):**  
-a) **Interfaces de sistema:** API de DeepSeek (endpoint *OpenAI‑compatible* `/v1/chat/completions`).  
-b) **Interfaces de usuario:** UI web responsiva (diario, comunidad, panel personal).  
-c) **Hardware:** navegador moderno en escritorio/portátil/móvil.  
-d) **Software:** Django (Python), SQLite (MVP) / PostgreSQL (opcional), HTML/CSS/JS.  
-e) **Comunicaciones:** HTTP en pruebas controladas; **HTTPS** cuando se publique en internet.  
-f) **Memoria/almacenamiento:** base de datos + ficheros multimedia locales (migrable a S3).  
-g) **Operación:** despliegue **AWS Lightsail (Ubuntu)** para MVP; variables en `.env`.  
-h) **Adaptación al sitio:** configuración de claves, límites de subida (5 MB), idioma (es), zona horaria (America/Bogota).
+#### 1.3.1 Product perspective
+- **Tipo**: Aplicación web independiente con backend Django 5.x e integración externa de IA (DeepSeek API, OpenAI‑compatible).
+- **Entorno**: Navegador moderno (desktop/móvil). Almacenamiento local de medios en MVP.
+- **Integraciones**:
+  - **System interfaces**: DeepSeek `/v1/chat/completions` (respuesta JSON).
+  - **Communications**: HTTP en desarrollo; HTTPS cuando se configure terminación TLS.
+  - **Parametrización**: variables de entorno para claves y endpoints.
+- **Operación**: despliegue en **AWS Lightsail (Ubuntu)**, base de datos **SQLite** en desarrollo (opcional migración a PostgreSQL).
 
-### 1.3 Funciones del producto (visión general)
-- Registrar y visualizar **entradas** personales del diario.  
-- Solicitar **análisis** de patrones/emo­siones (JSON) y consultarlo.  
-- Acceder a **meditaciones** y **música** de apoyo.  
-- Configurar **recordatorios**.  
-- Publicar en **comunidad anónima**, con reacciones y comentarios.  
-- Usar **chat IA** para orientación breve.  
-- Ver **progreso** y **estadísticas** agregadas.  
-- Ajustar **preferencias** de estilo.
+#### 1.3.2 Product functions
+Resumen de funciones: diario, análisis IA, meditaciones, recordatorios, comunidad anónima, chat IA, personalización de estilo, mapa de progreso, encuestas rápidas y estadísticas agregadas.
 
-### 1.4 Características de usuario
-Usuarios ≥ 16 años, con conocimiento básico de apps web; interesados en bienestar emocional/espiritual. Idioma inicial **español**. Publicación anónima por defecto en comunidad.
+#### 1.3.3 User characteristics
+Usuarios ≥ 16 años, manejo básico de aplicaciones web, interés en bienestar emocional/espiritual. Idioma inicial: **español**.
 
-### 1.5 Limitaciones
-- Cuotas y políticas de la **API DeepSeek**.  
-- **Sin moderación humana** continua (solo reglas/heurísticas).  
-- **Anonimato por defecto**: no mostrar PII en comunidad.  
-- MVP “best‑effort” en disponibilidad (no HA).  
+#### 1.3.4 Limitations
+- Cuotas y políticas de la API de DeepSeek.
+- Ausencia de moderación humana continua (solo reglas/heurísticas).
+- Publicaciones **anónimas por defecto** (sin PII).
+- Disponibilidad “best‑effort” (no tolerancia a fallos estricta en MVP).
 - Navegadores muy antiguos no soportados.
 
----
-
-## 2. Definiciones y acrónimos
-| Término | Definición |
-|---|---|
-| **SRS** | Software Requirements Specification (Especificación de Requisitos de Software). |
-| **MVP** | Producto mínimo viable. |
-| **FR** | Functional Requirement (requisito funcional). |
-| **UR** | Usability Requirement (requisito de usabilidad). |
-| **DBR** | Database Requirement (requisito lógico de base de datos). |
-| **NFR** | Non‑Functional Requirement (requisito no funcional, p.ej. seguridad, disponibilidad). |
-| **IA** | Inteligencia Artificial. |
-| **API** | Interfaz de Programación de Aplicaciones. |
-| **JSON** | Formato de datos para intercambio estructurado. |
+### 1.4 Definitions
+- **SRS**: Software Requirements Specification.
+- **FR**: Functional Requirement (requisito funcional).
+- **UR**: Usability Requirement (requisito de usabilidad).
+- **PR**: Performance Requirement (requisito de desempeño).
+- **DBR**: Database Requirement (requisito lógico de base de datos).
+- **NFR**: Non‑Functional Requirement (requisito no funcional).
+- **MVP**: Producto mínimo viable.
+- **PII**: Personally Identifiable Information (datos personales identificables).
+- **API**: Application Programming Interface.
+- **JWT**: JSON Web Token (si aplica para sesiones/APIs).
 
 ---
 
-## 3. Referencias
-- **DeepSeek API** — Chat Completions (OpenAI‑compatible).  
-- **Django 5.x** — Documentación oficial.  
-- **ISO/IEC/IEEE 29148:2011** — Ingeniería de requisitos (estructura SRS).  
-- **Towards a new template for the specification of requirements in semi‑structured natural language** — Artículo académico citado en la guía del curso.
+## 2. References
+1. **DeepSeek API** — Chat Completions (OpenAI‑compatible).  
+   URL base: `https://api.deepseek.com`
+2. **Django 5.x Documentation** — Framework web Python.  
+   `https://docs.djangoproject.com/`
+3. **ISO/IEC/IEEE 29148:2011** — Requirements Engineering (estructura de SRS).
+4. **Bootstrap** (opcional para estilos).  
+   `https://getbootstrap.com/`
 
 ---
 
-## 4. Requisitos específicos
+## 3. Specific requirements
 
-> **Nota:** Los requisitos están redactados para ser **necesarios, no ambiguos, medibles y verificables**. Se usan criterios *Given/When/Then* (G/W/T).
+> **Criterios de redacción**: los requisitos se formulan como “**SHALL**” (obligatorio) o “**SHOULD**” (deseable), **evitan ambigüedad**, y son **verificables** (Dado‑Cuando‑Entonces).
 
-### 4.1 Requisitos funcionales (FR)
+### 3.1 External interfaces
 
-| ID | Descripción (qué debe hacer) | Prioridad | Verificación (G/W/T) |
-|---|---|---|---|
-| **FR01** | Crear, listar y eliminar **entradas de diario** (texto). | **M** | **Dado** un usuario autenticado, **cuando** registra una entrada, **entonces** aparece en su lista y persiste tras recargar. |
-| **FR02** | Ejecutar **análisis de sentimientos/patrones** con DeepSeek y almacenar **JSON** con timestamp. | **M** | Dado entradas existentes, cuando solicita análisis, entonces se guarda un JSON válido recuperable. |
-| **FR03** | Proveer **meditaciones guiadas simples** (texto/audio corto). | **M** | Dado el catálogo, cuando selecciona una meditación, entonces puede leer/reproducirla. |
-| **FR04** | Configurar **recordatorios** (frecuencia/horario) para hábitos (escritura/prácticas). | **S** | Dado una configuración, cuando llega la hora, entonces el usuario recibe el recordatorio definido. |
-| **FR05** | **Comunidad anónima**: publicar texto e **imagen/video** (≤ 5 MB). | **M** | Dado un post, cuando publica, entonces aparece sin PII visible. |
-| **FR06** | **Reacciones** a posts (❤️ 😂 🙏 😢 🌟) con conteo. | **M** | Dado un post, cuando reacciona, entonces el contador cambia (toggle por usuario). |
-| **FR07** | **Comentarios** en posts (texto). | **M** | Dado un post, cuando comenta, entonces el comentario se lista con fecha. |
-| **FR08** | **Chat IA** 24/7 (limitado) para orientación breve. | **M** | Dado el chat, cuando envía una pregunta, entonces recibe respuesta bajo límites de tokens. |
-| **FR09** | **Personalización de estilo** (tema turquesa‑azul‑dorado, tono del asistente). | **S** | Dado preferencias guardadas, cuando vuelve a iniciar sesión, entonces se aplica el estilo. |
-| **FR10** | **Mapa de progreso** (tendencias de ánimo/actividad por semana/mes). | **C** | Dado datos históricos, cuando abre “Progreso”, entonces se grafica la tendencia. |
-| **FR11** | **Estadísticas agregadas** (KPI: #entradas, horarios, frecuencia). | **S** | Dado datos, cuando abre “Estadísticas”, entonces ve KPIs y se actualizan tras nuevas entradas. |
-| **FR12** | **Encuestas rápidas** contextuales (1‑3 preguntas) y registro de respuestas. | **C** | Dada una encuesta activa, cuando responde, entonces queda guardada. |
-| **FR13** | **Validación cliente/servidor** para medios (tipos y tamaño ≤ 5 MB). | **M** | Dado un archivo inválido, cuando intenta subir, entonces se bloquea y se informa el motivo. |
-| **FR14** | **Borrado lógico** opcional de posts/comentarios (para moderación futura). | **W** | Dado un post marcado, cuando consulta, entonces no aparece públicamente pero persiste el rastro interno. |
-| **FR15** | **Descarga** de exportación personal del diario (texto) bajo solicitud del usuario. | **S** | Dado que solicita exportación, cuando procesa, entonces obtiene archivo con sus entradas. |
-| **FR16** | **Preferencias** (idioma, zona horaria) leídas desde perfil/session. | **S** | Dadas las preferencias, cuando inicia, entonces fechas/horas se muestran en su zona e idioma. |
-| **FR17** | **Paginación** en comunidad y diario para listas extensas. | **S** | Dadas >N entradas, cuando navega, entonces puede avanzar/retroceder páginas. |
-| **FR18** | **Búsqueda** por palabras clave en el diario. | **C** | Dado un término, cuando busca, entonces lista entradas que coinciden. |
-| **FR19** | **Sugerencia de prácticas** basada en último análisis JSON. | **C** | Dado un análisis, cuando abre “Sugerencias”, entonces ve prácticas asociadas. |
-| **FR20** | **Manejo de errores de IA** (sin saldo/timeout) con mensajes claros y reintentos. | **M** | Dado un fallo de API, cuando ocurre, entonces se muestra mensaje y se registra el evento. |
+**a) System interfaces**  
+- **DeepSeek API**: `/v1/chat/completions` (JSON). Autenticación por `Authorization: Bearer <API_KEY>`. Timeout y manejo de errores (429, 5xx).
 
-> Priorización basada en tu Canvas: **M/S/C/W**.
+**b) User interfaces**  
+- **Web responsive** con layout consistente azul‑turquesa‑dorado, vistas: Diario, Comunidad, Panel de Prácticas, Chat IA, Estadísticas, Configuración. Inputs con validación y mensajes de error claros.
 
-### 4.2 Requisitos de usabilidad (UR)
+**c) Hardware interfaces**  
+- Cliente: dispositivos desktop/laptop/móvil con navegador moderno.  
+- Servidor: instancia AWS Lightsail (Ubuntu) con recursos mínimos para el MVP (1 vCPU/1–2 GB RAM).
 
-| ID | Requisito medible | Criterio de aceptación |
-|---|---|---|
-| **UR01** | **Tareas críticas ≤ 3 clics** (crear entrada, ver análisis). | Prueba con 5 usuarios: ≥ 80% lo logra sin asistencia. |
-| **UR02** | **Tiempo de respuesta** de vistas clave (diario, comunidad) **≤ 2 s** en red doméstica. | Medición con devtools: p95 ≤ 2 s (sin CDN). |
-| **UR03** | **Descubribilidad** de acciones (publicar, reaccionar, comentar) mediante botones visibles y textos guía. | Encuesta SUS ≥ 70/100 en prototipo. |
-| **UR04** | **Consistencia visual** (paleta turquesa‑azul‑dorado, tipografía) en todas las páginas. | Auditoría UI: 100% componentes cumplen guía de estilos. |
-| **UR05** | **Errores comprensibles** (validaciones de medios, IA) con mensajes accionables. | Revisión heurística Nielsen: severidad ≤ 2/4. |
+**d) Software interfaces**  
+- Backend: Django 5.x, ORM SQLite (desarrollo) / PostgreSQL (opcional).  
+- Frontend: HTML5, CSS, JS (sin framework obligatorio).
 
-### 4.3 Requisitos lógicos de base de datos (DBR)
+**e) Communications interfaces**  
+- HTTP en desarrollo, HTTPS recomendado en pre‑producción/producción. Posible CORS limitado a dominios de la app.
 
-| ID | Tipo de información | Frecuencia de uso | Accesos | Integridad/Reglas | Retención |
-|---|---|---|---|---|---|
-| **DBR01** | **JournalEntry**(id,user_id,content,created_at) | Alta (diario) | CRUD por propietario | Índice `(user_id, created_at)`; `content` no nulo | Indefinida; exportación bajo demanda |
-| **DBR02** | **JournalAnalysis**(id,user_id,result_json,created_at) | Media | C (IA) / R por propietario | JSON válido; tamaño ≤ 64 KB | 12 meses (limpieza programable) |
-| **DBR03** | **CommunityPost**(id,user_id,content,image,video,created_at,deleted_at?) | Alta | C/R/U/D por autor; R público | Tipos MIME válidos; tamaño ≤ 5 MB | Borrado lógico opcional |
-| **DBR04** | **Reaction**(post_id,user_id,type,created_at) | Alta | C/D por usuario | Unicidad (post_id,user_id,type) | 24 meses (agregado) |
-| **DBR05** | **Comment**(post_id,user_id,content,created_at,deleted_at?) | Media | C/R/D por autor; R público | FK a Post; `content` no nulo | Borrado lógico opcional |
-| **DBR06** | **UserPrefs**(user_id,theme,tone) | Media | C/R/U por propietario | Unicidad por `user_id` | Vigente mientras la cuenta exista |
-| **DBR07** | **Reminder**(id,user_id,purpose,schedule,is_active) | Baja‑Media | C/R/U/D por propietario | Validación cron/horario | Vigente hasta desactivar |
+**f) Memory**  
+- Límite de subida de medios por post: **5 MB**. Almacenamiento local de imágenes/videos (MVP).
 
-**Consultas típicas:** últimas N entradas por usuario; posts con conteos de reacciones; análisis más reciente; KPIs por semana/mes.  
-**Integridad referencial** obligatoria en todas las FK.  
-**PII en comunidad**: no exponer nombre/correo; usar IDs internos.
+**g) Operations**  
+- Arranque de servidor de desarrollo (`runserver`) y scripts de migración (`migrate`, `collectstatic`). Logs mínimos habilitados.
 
-### 4.4 Restricciones de diseño y del sistema
-- **Despliegue objetivo:** **AWS Lightsail (Ubuntu)** para el MVP.  
-- **Dependencia externa:** **DeepSeek API** (cuotas, latencia). Manejo de errores y reintentos.  
-- **Almacenamiento de medios:** sistema de archivos local (migración futura a S3).  
-- **Seguridad mínima:** secretos en `.env`; no comprometer claves en el repositorio; saneamiento de entradas.  
-- **Idioma:** Español por defecto.  
-- **Navegadores:** Chrome/Brave/Firefox recientes.
+**h) Site adaptation requirements**  
+- Variables de entorno (`.env`) para claves API, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, rutas de estáticos/media.
+
+### 3.2 Functions
+
+> Se listan **20 requisitos funcionales (FR01–FR20)**, basados y extendidos del conjunto provisto (FR1–FR14).
+
+| ID   | Descripción (qué debe hacer) | Prioridad | Criterio de verificación (Dado‑Cuando‑Entonces) |
+|------|-------------------------------|-----------|--------------------------------------------------|
+| FR01 | El sistema **SHALL** permitir crear, listar y eliminar entradas de diario (texto). | M | Dado un usuario autenticado, cuando crea una entrada, entonces esta aparece en su lista y persiste tras recargar. |
+| FR02 | El sistema **SHALL** almacenar la fecha/hora de cada entrada de diario. | M | Dado una nueva entrada, cuando se guarda, entonces el timestamp se almacena y se muestra. |
+| FR03 | El sistema **SHALL** ejecutar análisis de sentimientos/patrones con DeepSeek y guardar el resultado en JSON. | M | Dado entradas existentes, cuando se solicita análisis, entonces se obtiene JSON válido y se persiste con timestamp. |
+| FR04 | El sistema **SHALL** mostrar al usuario el último análisis disponible (resumen) en su panel. | M | Dado un análisis previo, cuando abre el diario, entonces ve el resumen sin exponer keys internas. |
+| FR05 | El sistema **SHALL** ofrecer meditaciones guiadas simples (texto/audio corto). | M | Dado el panel de prácticas, cuando el usuario selecciona una meditación, entonces puede leer/reproducirla. |
+| FR06 | El sistema **SHOULD** permitir configurar recordatorios (frecuencia/horario) para escribir o practicar. | S | Dado una configuración, cuando llega la hora, entonces se dispara la notificación local/servidor según alcance. |
+| FR07 | La **comunidad anónima** **SHALL** permitir publicar texto e imagen/video (≤5 MB). | M | Dado un post, cuando se publica, entonces aparece sin PII y con medios válidos. |
+| FR08 | La comunidad **SHALL** permitir reacciones (❤️ 😂 🙏 😢 🌟) y contarlas. | M | Dado un post, cuando otros reaccionan, entonces los contadores se actualizan. |
+| FR09 | La comunidad **SHALL** permitir comentarios encadenados por post. | M | Dado un post, cuando un usuario comenta, entonces el comentario se lista en orden cronológico. |
+| FR10 | El **chat IA 24/7 (limitado)** **SHALL** responder a consultas breves con límites de tokens y disclaimers. | M | Dado el chat, cuando el usuario pregunta, entonces recibe respuesta y no se exceden límites configurados. |
+| FR11 | El sistema **SHOULD** sugerir emparejamiento básico con mentores pares (temas/intereses). | S | Dado preferencias, cuando se solicita emparejamiento, entonces se sugiere al menos un par compatible. |
+| FR12 | El sistema **SHOULD** mostrar un **mapa visual de progreso** (tendencias por semana/mes). | C | Dado datos históricos, cuando se abre el panel, entonces se visualizan métricas en gráfico. |
+| FR13 | El sistema **SHOULD** ofrecer **música/sonidos terapéuticos** seleccionables. | C | Dado el catálogo, cuando se elige un sonido, entonces se reproduce in‑app. |
+| FR14 | El sistema **SHALL** validar archivos subidos (tipo: jpg/png/webp/mp4/webm/ogg; tamaño ≤5 MB). | M | Dado un archivo inválido, cuando se intenta subir, entonces se rechaza con mensaje claro. |
+| FR15 | El sistema **SHALL** registrar y mostrar **estadísticas agregadas** (n.º entradas, frecuencia, horarios). | S | Dado datos, cuando se abre “Estadísticas”, entonces se muestran KPIs y se actualizan con nuevas entradas. |
+| FR16 | El sistema **SHOULD** lanzar **encuestas rápidas** (1‑3 preguntas) y registrar respuestas. | C | Dado una encuesta activa, cuando el usuario responde, entonces se guarda y se reflejan métricas. |
+| FR17 | El sistema **SHALL** permitir **personalización básica** del estilo IA (tono y paleta UI). | S | Dado preferencias guardadas, cuando el usuario inicia sesión, entonces se aplica el estilo seleccionado. |
+| FR18 | El sistema **SHALL** manejar errores de API (timeout/cuota) mostrando mensajes no técnicos. | M | Dado un 429/5xx, cuando ocurre, entonces el usuario ve un aviso claro y la app no se rompe. |
+| FR19 | El sistema **SHALL** impedir exposición de PII en comunidad (nombre/correo/metadatos). | M | Dado una publicación, cuando se consulta, entonces no se retornan campos identificables del usuario. |
+| FR20 | El sistema **SHALL** permitir cerrar sesión y limpiar estado de sesión en el cliente. | M | Dado un usuario autenticado, cuando pulsa “Salir”, entonces se invalida la sesión y se redirige a login. |
+
+**Prioridad**: M = Must, S = Should, C = Could (según MoSCoW del proyecto).
+
+### 3.3 Usability requirements
+
+| ID  | Requisito (medible) | Criterio de aceptación |
+|-----|----------------------|------------------------|
+| UR01 | **Tareas críticas ≤ 3 clics** (crear entrada, ver análisis). | Prueba con 5 usuarios: ≥ 80% logra ambas tareas sin asistencia. |
+| UR02 | **Consistencia visual** azul‑turquesa‑dorado en todas las vistas. | Revisión UI: misma paleta y componentes coherentes en Diario y Comunidad. |
+| UR03 | **Mensajes claros de error** y confirmación en operaciones clave. | Inspección: textos no técnicos y visibles en contexto del formulario. |
+| UR04 | **Responsive** en pantallas ≥ 360 px de ancho. | Pruebas en móvil y desktop sin desbordes ni scroll horizontal innecesario. |
+| UR05 | **Descubribilidad del análisis** (CTA visible). | Heatmap/inspección: botón/acción “Analizar” visible sin scroll inicial. |
+
+### 3.4 Performance requirements
+
+| ID  | Requisito (desempeño) | Criterio de aceptación |
+|-----|------------------------|------------------------|
+| PR01 | **Tiempo de respuesta** para guardar entrada. | ≤ 1.5 s promedio bajo carga normal. |
+| PR02 | **Llamada a IA** (DeepSeek) para análisis. | ≤ 8 s P95; manejo de timeout a 60 s. |
+| PR03 | **Carga de página principal** (diario). | LCP ≤ 3.0 s en red 4G simulada. |
+| PR04 | **Simultaneidad básica** en MVP. | ≥ 50 sesiones concurrentes sin errores 5xx. |
+| PR05 | **Disponibilidad** mensual. | ≥ 95% (excluye mantenimientos programados). |
+
+### 3.5 Logical database requirements
+
+| ID  | Requisito lógico BD | Detalle / Integridad |
+|-----|----------------------|----------------------|
+| DBR01 | **Diario**: `JournalEntry(id, user_id, content, created_at)` | Índices por `(user_id, created_at)`; `content` no nulo. |
+| DBR02 | **Análisis**: `JournalAnalysis(id, user_id, result_json, created_at)` | `result_json` JSON válido; tamaño recomendado ≤ 64 KB. |
+| DBR03 | **Comunidad**: `CommunityPost(id, user_id, content, image, video, created_at)` | FK a `user_id`; `image/video` opcionales; `content` opcional si hay medio. |
+| DBR04 | **Reacciones/Comentarios**: `Reaction(post_id, user_id, type)`, `Comment(post_id, user_id, content, created_at)` | Unicidad por `(post_id, user_id, type)`; cascada al eliminar `post`. |
+| DBR05 | **Preferencias**: `UserPrefs(user_id, theme, tone)` | Un registro por usuario; valores enumerados controlados. |
+| DBR06 | **Recordatorios**: `Reminder(id, user_id, purpose, schedule_cron, is_active)` | Validación de expresiones de horario; `is_active` booleano. |
+| DBR07 | **Retención**: borrado lógico opcional para `CommunityPost`/`Comment`. | Campo `deleted_at`; filtrado por defecto en consultas. |
+
+### 3.6 Design constraints
+
+- **Despliegue**: **AWS Lightsail (Ubuntu)** para MVP.  
+- **Dependencia externa**: API DeepSeek; la app debe fallar de forma segura si hay cuotas/errores de red.  
+- **Seguridad mínima**: claves en `.env`, sin exponer en repositorio; saneamiento de entradas; CSRF/Session activas de Django.  
+- **Almacenamiento de medios**: sistema de archivos local (MVP); migración futura a S3.  
+- **Anonimato**: separación entre identidad y contenido público (IDs y vistas sin PII).  
+- **Idioma**: Español por defecto.  
+- **Compatibilidad**: Chrome/Brave/Firefox recientes; sin soporte para IE/legacy.  
 
 ---
 
