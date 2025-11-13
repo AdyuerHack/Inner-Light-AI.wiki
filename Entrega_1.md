@@ -1,6 +1,6 @@
 # Deliverable 1: Project definition and Software Requirements Specification (SRS) — Inner Light AI
 
-> Versión: 1.2 · Fecha: 2025‑11‑13 · Autor: Adyuer de Jesús Ojeda Badel
+> Versión: 1.2  · Autor: Adyuer de Jesús Ojeda Badel
 
 ---
 
