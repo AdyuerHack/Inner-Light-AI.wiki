@@ -1,6 +1,6 @@
 # Entregable 1: Definición del Proyecto y Especificación de Requisitos de Software (SRS) — Inner Light AI
 
-> Versión: 1.2 · Fecha: 2025‑11‑13 · Autor: Adyuer de Jesús Ojeda Badel
+> Versión: 1.2  · Autor: Adyuer de Jesús Ojeda Badel
 
 ---
 
