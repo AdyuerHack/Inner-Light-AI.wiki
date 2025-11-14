@@ -46,31 +46,6 @@ A continuación se presentan los mockups de alta fidelidad generados para el MVP
 Repositorio oficial:  
 https://github.com/AdyuerHack/Inner-Light-AI
 
-## 3.1 requirements.txt
-
-```
-django
-openai
-python-dotenv
-pillow
-requests
-```
-
-## 3.2 Instructions to Run
-
-```
-git clone https://github.com/AdyuerHack/Inner-Light-AI.git
-cd Inner-Light-AI
-
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-export OPENAI_API_KEY="tu_api_key"
-
-python manage.py migrate
-python manage.py runserver
-```
 
 --- 
 📂 5. Project Management
