@@ -13,13 +13,13 @@ Autor: Adyuer de Jesús Ojeda Badel
 | FR01 | El sistema permitirá crear, listar y eliminar entradas de diario. | Yes | Sprint 1 |
 | FR02 | El sistema almacenará la fecha/hora de cada entrada. | Yes | Sprint 1 |
 | FR03 | Análisis de sentimientos y patrones con DeepSeek, guardados en JSON. | Yes | Sprint 2 |
-| FR04 | Mostrar al usuario el último análisis disponible. | No | -- |
+| FR04 | Mostrar al usuario el último análisis disponible. | si | -- |
 | FR05 | Meditaciones guiadas simples (texto). | Yes | Sprint 2 |
 | FR06 | Recordatorios configurables. | No | — |
 | FR07 | Comunidad anónima con posts de texto/imagen. | Yes | Sprint 3 |
 | FR08 | Reacciones en posts. | yes | Sprint 3 |
 | FR09 | Comentarios encadenados por post. | yes | — |
-| FR10 | Chat IA 24/7 limitado con disclaimers. | Yes | Sprint 3 |
+| FR10 | Chat IA 24/7 limitado. | Yes | Sprint 3 |
 | FR11 | Emparejamiento con mentores pares. | No | — |
 | FR12 | Mapa visual de progreso. | No | — |
 | FR13 | Música/sonidos terapéuticos. | No | — |
