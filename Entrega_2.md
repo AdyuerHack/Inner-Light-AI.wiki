@@ -1,7 +1,7 @@
 
 # Entregable 2 – Inner Light AI  
 ## Solution Design + Functionality Preview  
-Universidad EAFIT — Ingeniería de Software 2  
+Universidad EAFIT — Proyecto Integrador 1 
 2025-1
 
 ---
