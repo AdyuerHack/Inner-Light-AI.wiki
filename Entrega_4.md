@@ -1,3 +1,5 @@
+
+***
 # Deliverable 4 – Inner Light AI  
 Proyecto Integrador 1 – Universidad EAFIT  
 Autor: Adyuer de Jesús Ojeda Badel  
@@ -76,7 +78,7 @@ El repositorio oficial contiene:
 - Commits trazados a requisitos funcionales.  
 - README y requirements.txt en la raíz del repositorio.  
 
-### Instalación:se espesifica en el readme
+### Instalación:tutoria esta en el readme
 
 ---
 
