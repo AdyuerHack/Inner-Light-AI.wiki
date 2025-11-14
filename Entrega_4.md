@@ -34,16 +34,19 @@ Autor: Adyuer de Jesús Ojeda Badel
 # 2. System Design
 
 ## 2.1 Deployment View
-<img width="2464" height="1920" alt="image" src="https://github.com/user-attachments/assets/816ac723-d8ba-48e6-b2e5-40a37533f7a2" />
+<img width="2052" height="1600" alt="image" src="https://github.com/user-attachments/assets/8a4af9b8-ecad-468a-8990-90bf7208ac27" />
+
 
 
 
 ## 2.2 Component Diagram
-<img width="3668" height="4560" alt="image" src="https://github.com/user-attachments/assets/54e2729c-df8c-470d-afaf-7849a0fd1a56" />
+
+<img width="2804" height="3484" alt="image" src="https://github.com/user-attachments/assets/385f1d69-bdb4-4115-820b-55a6aca7d376" />
 
 
 ## 2.3 Data Model
-<img width="3980" height="1800" alt="image" src="https://github.com/user-attachments/assets/d6865ecc-8f58-49cc-88b0-4a1049de77ca" />
+<img width="2256" height="1040" alt="image" src="https://github.com/user-attachments/assets/e2f86d65-ce84-4165-84a5-48a86cb22d73" />
+
 
 
 ---
