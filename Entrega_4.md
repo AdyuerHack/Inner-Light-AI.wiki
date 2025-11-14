@@ -34,13 +34,16 @@ Autor: Adyuer de Jesús Ojeda Badel
 # 2. System Design
 
 ## 2.1 Deployment View  
-*(Imágenes añadidas en la versión en Wiki)*
+<img width="1688" height="1320" alt="image" src="https://github.com/user-attachments/assets/40a80ec6-ade4-4f4b-b710-7a96d8ef15d6" />
+
 
 ## 2.2 Component Diagram  
-*(Imágenes añadidas en la versión en Wiki)*
+<img width="2260" height="2804" alt="image" src="https://github.com/user-attachments/assets/193dfd74-8f2f-4963-8e8b-75d2b4ce5eeb" />
+
 
 ## 2.3 Data Model  
-*(Imágenes añadidas en la versión en Wiki)*
+<img width="1804" height="840" alt="image" src="https://github.com/user-attachments/assets/c2b84918-7f3b-47f9-ad11-0e0ac3c0facf" />
+
 
 ---
 
@@ -67,21 +70,7 @@ El repositorio oficial contiene:
 - Commits trazados a requisitos funcionales.  
 - README y requirements.txt en la raíz del repositorio.  
 
-### Instalación
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-### Ejecución
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-python manage.py runserver
-```
+### Instalación:se espesifica en el readme
 
 ---
 
