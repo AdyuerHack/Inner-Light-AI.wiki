@@ -34,13 +34,16 @@ Autor: Adyuer de Jesús Ojeda Badel
 # 2. System Design
 
 ## 2.1 Deployment View
-*(Imágenes deben ser añadidas en el Wiki)*
+<img width="3552" height="2760" alt="image" src="https://github.com/user-attachments/assets/1c517f20-88fe-4c54-ac8e-c4e19d1be97d" />
+
 
 ## 2.2 Component Diagram
-*(Generado vía PlantUML / Draw.io según entregable)*
+<img width="3668" height="4560" alt="image" src="https://github.com/user-attachments/assets/54e2729c-df8c-470d-afaf-7849a0fd1a56" />
+
 
 ## 2.3 Data Model
-*(Modelo relacional incluido en diagramas proporcionados)*
+<img width="3980" height="1800" alt="image" src="https://github.com/user-attachments/assets/d6865ecc-8f58-49cc-88b0-4a1049de77ca" />
+
 
 ---
 
@@ -93,7 +96,7 @@ Incluye:
 2. Demostración del MVP  
 3. Opinión del Product Owner / usuarios  
 
-*(Agregar enlace en la Wiki)*
+https://vimeo.com/1136803252/76186c04db
 
 ---
 
