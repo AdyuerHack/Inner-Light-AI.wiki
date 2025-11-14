@@ -34,7 +34,8 @@ Autor: Adyuer de Jesús Ojeda Badel
 # 2. System Design
 
 ## 2.1 Deployment View
-<img width="3552" height="2760" alt="image" src="https://github.com/user-attachments/assets/1c517f20-88fe-4c54-ac8e-c4e19d1be97d" />
+<img width="2464" height="1920" alt="image" src="https://github.com/user-attachments/assets/816ac723-d8ba-48e6-b2e5-40a37533f7a2" />
+
 
 
 ## 2.2 Component Diagram
