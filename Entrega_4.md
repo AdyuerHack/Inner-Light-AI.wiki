@@ -33,26 +33,14 @@ Autor: Adyuer de Jesús Ojeda Badel
 
 # 2. System Design
 
-## 2.1 Deployment View
-<img width="2052" height="1600" alt="image" src="https://github.com/user-attachments/assets/8a4af9b8-ecad-468a-8990-90bf7208ac27" />
+## 2.1 Deployment View  
+*(Imágenes añadidas en la versión en Wiki)*
 
-Para mejor visualizacion:https://drive.google.com/file/d/1C9B0TNUqFuJcZ7nHARXLkLeeygzUyYKH/view?usp=drive_link
+## 2.2 Component Diagram  
+*(Imágenes añadidas en la versión en Wiki)*
 
-
-
-## 2.2 Component Diagram
-
-<img width="2804" height="3484" alt="image" src="https://github.com/user-attachments/assets/385f1d69-bdb4-4115-820b-55a6aca7d376" />
-
-Para mejor visualizacion:https://drive.google.com/file/d/1-ke_D4nmFKxQJdKYHIuUFERmCocaFxDV/view?usp=drive_link
-
-
-## 2.3 Data Model
-<img width="2256" height="1040" alt="image" src="https://github.com/user-attachments/assets/e2f86d65-ce84-4165-84a5-48a86cb22d73" />
-
-Para mejor visualizacion:https://drive.google.com/file/d/12bdocRTog8NvDVBREc105-bw6YO20SHX/view?usp=drive_link
-
-
+## 2.3 Data Model  
+*(Imágenes añadidas en la versión en Wiki)*
 
 ---
 
@@ -66,33 +54,46 @@ Para mejor visualizacion:https://drive.google.com/file/d/12bdocRTog8NvDVBREc105-
 | Chat IA pequeño en desktop. | Ampliar el modal y añadir auto-scroll. | No |
 | Estadísticas sin visualización gráfica. | Agregar barras o gráficos simples. | No |
 
-### Párrafo analítico
+### Párrafo analítico (versión concisa y académica)
 
-En términos generales, la evaluación de usabilidad del MVP de *Inner Light AI* evidenció que la solución es funcional y comprensible para usuarios novatos, pero aún requiere mejoras en aspectos de visibilidad, retroalimentación y claridad de la interfaz. Los usuarios lograron completar tareas clave sin bloqueos críticos, lo que indica una curva de aprendizaje baja. Sin embargo, surgieron dificultades en la localización de botones específicos y en la interpretación de mensajes técnicos, lo cual abre oportunidades para mejorar consistencia y jerarquía visual. También se evidenció la necesidad de feedback inmediato más claro, especialmente en el módulo de análisis y en la comunidad. Estas observaciones sirven como base para una versión futura mucho más pulida del sistema.
+La evaluación de usabilidad del MVP de *Inner Light AI* evidenció que, aunque la plataforma permite completar las tareas principales sin fricción, persisten oportunidades claras de mejora relacionadas con la visibilidad de acciones clave, la claridad de los mensajes de retroalimentación y la presentación visual de la información. La experiencia general demuestra que el sistema es funcional, pero la interacción puede optimizarse mediante un diseño más intuitivo, mensajes más comprensibles y una mayor coherencia visual en el flujo de uso.
 
 ---
 
 # 4. Repository
 
 El repositorio oficial contiene:
-- Código organizado por módulos.
-- Commits trazables a los requisitos del entregable.
-- README con instrucciones claras de instalación y ejecución.
+- Código modular y organizado.  
+- Commits trazados a requisitos funcionales.  
+- README y requirements.txt en la raíz del repositorio.  
 
-README Y REQUIREMETS estan en la raiz del repo.
+### Instalación
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Ejecución
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
 ```
 
 ---
 
 # 5. Video
 
-El video se presenta en YouTube con una duración de 4–5 minutos.  
-Incluye:
+El video del entregable se encuentra en:  
+🔗 https://vimeo.com/1136803252/76186c04db
+
+Incluye:  
 1. Pitch del proyecto  
 2. Demostración del MVP  
-3. Opinión del Product Owner / usuarios  
-
-https://vimeo.com/1136803252/76186c04db
+3. Retroalimentación de usuarios  
 
 ---
 
@@ -112,54 +113,57 @@ https://vimeo.com/1136803252/76186c04db
 ## 6.2 Weekly Meetings
 
 ### Semana 1
-**Hecho:** Diario básico, estructura del proyecto.  
-**Esta semana:** Integrar DeepSeek.  
-**Obstáculos:** API y formato JSON.
+- **Hecho:** Diario básico, estructura del proyecto.  
+- **Esta semana:** Integrar DeepSeek.  
+- **Obstáculos:** Formato de respuestas de API.
 
 ### Semana 2
-**Hecho:** Integración análisis completada.  
-**Esta semana:** Meditaciones + Chat.  
-**Obstáculos:** Archivos de audio.
+- **Hecho:** Integración completa de análisis.  
+- **Esta semana:** Meditaciones y chat IA.  
+- **Obstáculos:** Gestión de archivos de audio.
 
 ### Semana 3
-**Hecho:** Chat IA y meditaciones.  
-**Esta semana:** Pulido y pruebas.  
-**Obstáculos:** Límite de tokens estable.
+- **Hecho:** Chat IA funcional y meditaciones.  
+- **Esta semana:** Pulido final del MVP.  
+- **Obstáculos:** Ajuste de límites de tokens.
 
 ---
 
 ## 6.3 Retrospective
 
 ### Continuar haciendo
-- Commits claros.
-- Modularidad por componentes.
-- Pruebas rápidas con usuarios.
+- Commits claros y trazables.  
+- Estructura modular por componentes.  
+- Validación temprana con usuarios.
 
 ### Empezar a hacer
-- Pruebas automatizadas.
-- Diagramar UI antes de implementarla.
-- Sesiones de retroalimentación más frecuentes.
+- Pruebas automatizadas básicas.  
+- Bocetos UI antes de desarrollar.  
+- Sesiones frecuentes de retroalimentación.
 
 ### Dejar de hacer
-- Mensajes técnicos al usuario.
-- Retrasar diseño visual.
-- Acumular tareas de frontend.
+- Mensajes técnicos al usuario.  
+- Acumular trabajo visual al final.  
+- Desarrollar sin validar flujos previamente.
 
 ---
 
 # 7. Sprint Review
 
 ### 1. Pitch
-Presentación del concepto Inner Light AI: mentor emocional 24/7, análisis de diario con IA, meditaciones guiadas y chat inteligente.
+Inner Light AI es un mentor emocional inteligente que combina análisis de diario, meditaciones guiadas y un chat 24/7 para apoyar al usuario en su bienestar emocional de forma accesible y privada.
 
 ### 2. Demo del MVP
-- Creación y análisis de entradas con DeepSeek.  
-- Visualización del resumen emocional.  
-- Meditaciones guiadas texto/audio.  
-- Chat IA funcional con límites de seguridad.  
+- Creación de entradas y análisis con DeepSeek.  
+- Vista de resumen emocional.  
+- Reproducción de meditaciones.  
+- Chat IA funcional con límites de seguridad.
 
-### 3. Requisitos de mayor valor
-- FR03, FR04, FR05, FR10.
+### 3. Requisitos de mayor valor desarrollados
+- FR03  
+- FR04  
+- FR05  
+- FR10  
 
 ---
 
