@@ -79,7 +79,7 @@ El repositorio oficial contiene:
 - Commits trazables a los requisitos del entregable.
 - README con instrucciones claras de instalación y ejecución.
 
-README.MD Y REQUIREMETS.TXT estan en la raiz del repo.
+README Y REQUIREMETS estan en la raiz del repo.
 ```
 
 ---
