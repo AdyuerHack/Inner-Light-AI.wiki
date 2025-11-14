@@ -79,20 +79,7 @@ El repositorio oficial contiene:
 - Commits trazables a los requisitos del entregable.
 - README con instrucciones claras de instalación y ejecución.
 
-### Instalación
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-### Ejecución
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-python manage.py runserver
+README.MD
 ```
 
 ---
