@@ -75,8 +75,6 @@ python manage.py runserver
 --- 
 📂 5. Project Management
 
-(Versión lista para tu Wiki — puedes copiar/pegar tal cual)
-
 5.1 Weekly Meetings Record
 
 A continuación se presenta el registro semanal de actividades individuales siguiendo las preguntas guía:
@@ -144,9 +142,9 @@ Preparación del entregable 2 (documentación, diagramas y mockups).
 
 Ajustes finales al repositorio y estructura del proyecto.
 
-Obstáculos:
+Obstáculos:Mantener coherencia entre el diseño visual, arquitectura y alcance del MVP previo a la Entrega 3.
 
-Mantener coherencia entre el diseño visual, arquitectura y alcance del MVP previo a la Entrega 3.
+
 ---
 
 ## 5.2 Sprint Retrospective
