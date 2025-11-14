@@ -73,7 +73,80 @@ python manage.py runserver
 ```
 
 --- 
+📂 5. Project Management
 
+(Versión lista para tu Wiki — puedes copiar/pegar tal cual)
+
+5.1 Weekly Meetings Record
+
+A continuación se presenta el registro semanal de actividades individuales siguiendo las preguntas guía:
+¿Qué hice la semana pasada?
+¿Qué haré esta semana?
+¿Hay algún obstáculo en el camino?
+
+Semana 1
+
+¿Qué hice la semana pasada?
+
+Definición del MVP inicial del proyecto.
+
+Elaboración del modelo de requisitos funcionales y no funcionales.
+
+Configuración del proyecto base en Django e integración inicial con OpenAI.
+
+¿Qué voy a hacer esta semana?
+
+Implementar el módulo del Diario Emocional (FR1).
+
+Configurar la base de datos SQLite y los modelos iniciales.
+
+Obstáculos:
+
+Curva de adaptación al uso de OpenAI API desde Django.
+
+Semana 2
+
+¿Qué hice la semana pasada?
+
+Implementación del CRUD de diario emocional.
+
+Integración del análisis de sentimiento con OpenAI (FR2).
+
+Creación del módulo de meditaciones básicas sugeridas (FR3).
+
+Inicio del diseño de mockups en estilo Figma.
+
+¿Qué voy a hacer esta semana?
+
+Construcción del módulo de Comunidad Anónima (FR4).
+
+Implementación del chat IA básico 24/7 (FR10).
+
+Ajustes de UI y navegación general del sistema.
+
+Obstáculos:
+
+Organización del diseño visual para mantener una estética coherente.
+
+Semana 3
+
+¿Qué hice la semana pasada?
+
+Finalización del módulo Comunidad Anónima incluyendo soporte para emojis, imágenes y videos (FR15).
+
+Refinación del módulo del Chat IA.
+
+Integración de mockups finales y documentación técnica de arquitectura.
+
+¿Qué voy a hacer esta semana?
+
+Preparación del entregable 2 (documentación, diagramas y mockups).
+
+Ajustes finales al repositorio y estructura del proyecto.
+
+Obstáculos:
+
+Mantener coherencia entre el diseño visual, arquitectura y alcance del MVP previo a la Entrega 3.
 ---
 
 ## 5.2 Sprint Retrospective
