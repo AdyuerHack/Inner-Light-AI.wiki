@@ -77,6 +77,20 @@ Mandala geométrico con tonos azules, turquesa y ámbar que representa concienci
 
 **Project Management**
 
+**Backlog:**
+
+<html><head></head><body>
+ID | Requirement Name | Description | Acceptance Criteria | Status | Tasks | Responsible
+-- | -- | -- | -- | -- | -- | --
+FR1 | Diario emocional | Permite registrar emociones y reflexiones diarias. | - El usuario escribe una entrada.- La entrada se guarda en BD.- Se listan entradas por fecha.- Confirmación visual tras guardar. | ✔️ Completado | - Modelo JournalEntry.- Formulario y vistas.- Validación de datos.- UI estilo Inner Light AI. | Adyuer Ojeda
+FR2 | Análisis emocional IA | Analiza tono emocional usando OpenAI. | - El texto se envía a OpenAI.- Retorna emoción (“triste", "feliz", etc.)- Se asocia la emoción al diario.- Se muestra en la UI. | ✔️ Completado | - Integrar OpenAI.- Crear EmotionAnalysis.- Endpoint IA.- Mostrar emoción. | Adyuer Ojeda
+FR3 | Meditaciones guiadas básicas | Sugiere meditaciones según estado emocional. | - Cada emoción produce una meditación.- Aparece tras guardar diario.- Contiene texto y/o audio.- Flujo coherente. | ✔️ Completado | - Modelo Meditation.- Asociación emoción/meditación.- Vista de sugerencia.- UI espiritual minimalista. | Adyuer Ojeda
+FR4 | Comunidad anónima básica | Publicaciones anónimas entre usuarios. | - El usuario publica sin mostrarse.- Se listan en orden temporal.- Permite texto y emojis.- Interface tipo feed. | ✔️ Completado | - Modelo CommunityPost.- Feed anónimo.- Validación de contenido.- UI estilo muro espiritual. | Adyuer Ojeda
+FR10 | Chat Mentor IA | Chat básico 24/7 con IA mentora. | - Envía mensaje.- IA responde.- Historial guardado.- UI fluida tipo chat. | ✔️ Completado | - Modelo ChatMessage.- Servicio OpenAI.- Vista de chat.- Manejo de prompts. | Adyuer Ojeda
+FR15 | Soporte multimedia (emojis, imágenes, videos) | Extiende FR4 para enviar contenido multimedia. | - Permite emojis.- Permite subir imágenes.- Permite videos cortos.- Control de tamaño y formato. | ✔️ Completado | - Extender modelo.- Manejo de archivos Django.- Validación multimedia.- Render multimedia en UI. | Adyuer Ojeda
+
+</body></html>
+
 What did you do last week?
 Instalación de Django, estructura base del proyecto y creación del módulo Journal.
 
@@ -84,23 +98,16 @@ What are you going to do this week?
 Conexión a la API de OpenAI.
 
 Are there any obstacles in the way?
+El enfoque de la app
 
 Retrospective
 
 Categoría   Reflexión
 ✅ Continuar  Mantener enfoque modular y claridad del código.
 🚀 Comenzar  Mejorar la disciplina y la gestión del tiempo.
-⛔ Dejar de hacer  Dejar de procrastinar.
-Procrastinación crónica.
+⛔ clarificar enfoque nicho de la app
 
-**Ejecución:**
-```bash
-git clone https://github.com/AdyuerHack/Inner-Light-AI.git
-cd Inner-Light-AI
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python manage.py runserver
+
 
 
 
