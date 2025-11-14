@@ -72,32 +72,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
----
-
-# 4. Video  
-Este componente fue omitido por autorización del profesor.
-
----
-
-# 5. Project Management
-
-## 5.1 Weekly Meetings Summary
-
-### Semana 1  
-• Definición del MVP  
-• Configuración del proyecto Django  
-• Obstáculos: integración OpenAI inicial  
-
-### Semana 2  
-• Implementación de diario emocional  
-• Integración de análisis emocional  
-• Mockups iniciales  
-• Obstáculos: diseño UI  
-
-### Semana 3  
-• Comunidad anónima + multimedia  
-• Chat IA básico  
-• Preparación del entregable  
+--- 
 
 ---
 
@@ -122,10 +97,7 @@ Este componente fue omitido por autorización del profesor.
 | ID | Descripción | Estado |
 |----|-------------|--------|
 | FR1 | Diario emocional | ✔️ |
-| FR2 | Análisis emocional IA | ✔️ |
-| FR3 | Meditaciones sugeridas | ✔️ |
 | FR4 | Comunidad anónima | ✔️ |
-| FR10 | Chat IA | ✔️ |
 | FR15 | Publicación multimedia (emojis, imágenes, videos) | ✔️ |
 | NFR1 | Seguridad mínima | ✔️ |
 | NFR7 | Anonimato | ✔️ |
