@@ -78,7 +78,7 @@ El repositorio oficial contiene:
 - Commits trazados a requisitos funcionales.  
 - README y requirements.txt en la raíz del repositorio.  
 
-### Instalación:tutoria esta en el readme
+### Instalación:tutorial esta en el readme
 
 ---
 
