@@ -36,6 +36,7 @@ Autor: Adyuer de Jesús Ojeda Badel
 ## 2.1 Deployment View
 <img width="2052" height="1600" alt="image" src="https://github.com/user-attachments/assets/8a4af9b8-ecad-468a-8990-90bf7208ac27" />
 
+Para mejor visualizacion:https://drive.google.com/file/d/1C9B0TNUqFuJcZ7nHARXLkLeeygzUyYKH/view?usp=drive_link
 
 
 
@@ -43,9 +44,13 @@ Autor: Adyuer de Jesús Ojeda Badel
 
 <img width="2804" height="3484" alt="image" src="https://github.com/user-attachments/assets/385f1d69-bdb4-4115-820b-55a6aca7d376" />
 
+Para mejor visualizacion:https://drive.google.com/file/d/1-ke_D4nmFKxQJdKYHIuUFERmCocaFxDV/view?usp=drive_link
+
 
 ## 2.3 Data Model
 <img width="2256" height="1040" alt="image" src="https://github.com/user-attachments/assets/e2f86d65-ce84-4165-84a5-48a86cb22d73" />
+
+Para mejor visualizacion:https://drive.google.com/file/d/12bdocRTog8NvDVBREc105-bw6YO20SHX/view?usp=drive_link
 
 
 
