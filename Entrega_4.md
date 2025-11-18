@@ -85,7 +85,7 @@ El repositorio oficial contiene:
 # 5. Video
 
 El video del entregable se encuentra en:  
-🔗 https://vimeo.com/1136803252/76186c04db
+🔗 https://vimeo.com/1138129815
 
 Incluye:  
 1. Pitch del proyecto  
